@@ -1332,16 +1332,20 @@ const TEAM = [
 /* Ferien-Doku: selbst gestaltete Figuren (8 Plätze), Tatort-Gegenstände, Cover */
 const FERIEN_SLOTS=['fe1','fe2','fe3','fe4','fe5','fe6','fe7','fe8']; // Platzhalter in den Rätseldaten
 const FERIEN_MIN=8, FERIEN_MAX=20;
-const FERIEN_KEY='ferien.cast.v2', FERIEN_META='ferien.meta.v1';
-const FERIEN_DEFAULT=[
-  {id:'b1', name:'Brazerol', pron:'Er', skin:'#e8b48e', hair:'#2c1d14', style:'quiff', beard:'stubble', top:'polo', shirt:'#e8433b', eye:'#4a3020'},
-  {id:'b2', name:'Figur 2', pron:'Sie', skin:'#f6d3b8', hair:'#c0532e', style:'bob', top:'crew', shirt:'#2f8fd6', lashes:true, lips:true, eye:'#4a7a5a'},
-  {id:'b3', name:'Figur 3', pron:'Er', skin:'#d8a27c', hair:'#3a271b', style:'curly', glasses:'round', top:'hoodie', shirt:'#f5c21b', eye:'#3e2a1c'},
-  {id:'b4', name:'Figur 4', pron:'Sie', skin:'#f2c7a5', hair:'#d8b46c', style:'updo', top:'polo', shirt:'#4caf7a', lashes:true, earring:true, eye:'#5a7a8a'},
-  {id:'b5', name:'Figur 5', pron:'Er', skin:'#c98d6a', hair:'#1e1410', style:'fade', beard:'short', top:'crew', shirt:'#ff8a2a', eye:'#3e2a1c'},
-  {id:'b6', name:'Figur 6', pron:'Sie', skin:'#efc29c', hair:'#5a4030', style:'sweep', glasses:'rect', top:'hoodie', shirt:'#8b5cf6', lashes:true, eye:'#4a3020'},
-  {id:'b7', name:'Figur 7', pron:'Er', skin:'#f4cba8', hair:'#8c5d38', style:'messy', moustache:'normal', top:'shirtvest', shirt:'#2f3d5c', eye:'#4a6a7a'},
-  {id:'b8', name:'Figur 8', pron:'Er', skin:'#f1c6a4', hair:'#8d8d93', style:'recede', beard:'full', beardCol:'#9a9aa0', top:'polo', shirt:'#0f766e', eye:'#4a3020'},
+const FERIEN_KEY='ferien.cast.v4', FERIEN_META='ferien.meta.v1';
+const FERIEN_DEFAULT=[ // 12 Personen nach Familienfoto, ca. 12 Jahre älter gezeichnet
+  {id:'b1', name:'Aline', pron:'Sie', skin:'#f2c7a5', hair:'#7a5a44', style:'sweep', top:'crew', shirt:'#26262e', lashes:true, earring:true, eye:'#5a3a24'},
+  {id:'b2', name:'Sascha', pron:'Er', skin:'#e8b48e', hair:'#5a5658', style:'messy', beard:'stubble', beardCol:'#7d7d84', top:'polo', shirt:'#26262e', eye:'#4a3020'},
+  {id:'b3', name:'Michelle', pron:'Sie', skin:'#efc29c', hair:'#4a3527', style:'bob', top:'crew', shirt:'#26262e', lashes:true, lips:true, eye:'#4a3020'},
+  {id:'b4', name:'Nicole', pron:'Sie', skin:'#f4cba8', hair:'#6b5040', style:'side', glasses:'rect', top:'hoodie', shirt:'#2c2c36', lashes:true, eye:'#4a6a7a'},
+  {id:'b5', name:'Fabio', pron:'Er', skin:'#f2c7a5', hair:'#5a5a5e', style:'recede', beard:'stubble', beardCol:'#8d8d93', top:'polo', shirt:'#26262e', eye:'#4a3020'},
+  {id:'b6', name:'Sändy', pron:'Sie', skin:'#f6d3b8', hair:'#3a2a22', style:'sweep', glasses:'rect', top:'crew', shirt:'#2c2c36', lashes:true, lips:true, eye:'#4a3020'},
+  {id:'b7', name:'Fredy', pron:'Er', skin:'#e8b48e', hair:'#4e4644', style:'quiff', beard:'stubble', beardCol:'#6b6b6b', top:'polo', shirt:'#26262e', eye:'#4a3020'},
+  {id:'b8', name:'Ernst', pron:'Er', skin:'#f4cba8', hair:'#c9c9cc', style:'recede', glasses:'rect', top:'polo', shirt:'#26262e', eye:'#4a6a7a', slim:1.03},
+  {id:'b9', name:'Noe', pron:'Er', skin:'#f6d3b8', hair:'#3a6fd6', style:'messy', top:'crew', shirt:'#2f3d5c', earring:true, eye:'#4a6a7a'},
+  {id:'b10', name:'Lia', pron:'Sie', skin:'#f6d3b8', hair:'#8c5d38', style:'bob', top:'crew', shirt:'#e04a8a', lashes:true, eye:'#4a6a7a', slim:.92},
+  {id:'b11', name:'Melanie', pron:'Sie', skin:'#f2c7a5', hair:'#5a3a28', style:'updo', top:'crew', shirt:'#efe6d8', lashes:true, lips:true, earring:true, eye:'#4a3020'},
+  {id:'b12', name:'Jan', pron:'Er', skin:'#f4cba8', hair:'#7a5a3a', style:'short', glasses:'rect', beard:'stubble', top:'crew', shirt:'#26262e', eye:'#4a6a7a'},
 ];
 const FERIEN_BG=['linear-gradient(160deg,#ffe8d6,#fbc9a4)','linear-gradient(160deg,#e3f1ff,#b9d6f5)','linear-gradient(160deg,#fff7cf,#f3e09a)','linear-gradient(160deg,#e9f7e1,#bfe3a9)',
   'linear-gradient(160deg,#ffe9e2,#f6c3b4)','linear-gradient(160deg,#efe6ff,#d1bff5)','linear-gradient(160deg,#e6f6f3,#b6e2da)','linear-gradient(160deg,#eef0f4,#cfd3dd)'];
@@ -1349,8 +1353,7 @@ const ferienClone=o=>JSON.parse(JSON.stringify(o));
 function ferienLoad(){
   let s=null; try{ s=JSON.parse(localStorage.getItem(FERIEN_KEY)||'null'); }catch(e){}
   if(s && Array.isArray(s.list) && s.list.length>=FERIEN_MIN) return s;
-  let old=null; try{ old=JSON.parse(localStorage.getItem('ferien.cast.v1')||'null'); }catch(e){}
-  return {u:0, list:FERIEN_DEFAULT.map((d,k)=>Object.assign(ferienClone(d), (old&&old[k])||{}, {id:d.id}))};
+  return {u:0, list:FERIEN_DEFAULT.map(d=>ferienClone(d))};
 }
 let FERIEN_STATE=ferienLoad();
 let FERIEN_CAST=FERIEN_STATE.list;
